@@ -1,47 +1,13 @@
-# ForgeCP
+# ForgeCP 0.1.0
 
-Run a C++ solution against local samples in VS Code, or compare it with a brute-force solution from the terminal.
+Open **ForgeCP** in the VS Code Activity Bar. Search Codeforces by ID or title. Under Filters choose a rating range, topic or solved status. Sync handle fetches public accepted submissions on demand. Shuffle picks from the entire filtered list.
 
-## Catch a wrong answer
+Select a problem to fetch samples. Read statement opens a text view. For formatted documents use Open PDF with a local PDF. If Codeforces challenges the request, open Codeforces in your browser and save the problem page as HTML, then import that file in the corresponding detail view.
 
-Use Node.js 22+, npm and a C++23 compiler. Set `CXX` to a GCC or Clang executable if `c++` isn't on your PATH. Only run code you trust. Programs run on your machine without a sandbox.
+Create solution writes CF<ID>/main.cpp and main.json in the first workspace folder, preserving existing files. Run active C++ saves and compiles the active file and checks its adjacent JSON suite. Use a trusted local folder and a C++23 compiler on PATH (c++ or CXX). Programs run without sandboxing. Comparison ignores whitespace and uses a two-second timeout per case. Interactive and special-checker problems may give misleading verdicts.
 
-```sh
-npm ci
-npm test
-node dist/cli.js examples/bug.cpp examples/sum.json examples/sum.cpp
-```
+## Development
 
-The example subtracts instead of adding. The first case hides the bug because the second number is zero.
+Use Node 22 and npm. Run `npm ci`, then `npm test`. Press F5 to launch the extension host or run `npm run vsix` for a local installer. Core and VS Code are separate workspaces. CLI and website are reserved for later.
 
-```text
-PASS 1
-WA 2
-Input
-7 2
-Expected
-9
-Received
-5
-```
-
-## Run your own cases
-
-Save this as `main.json` next to `main.cpp`.
-
-```json
-[{"input":"7 2\n","output":"9\n"}]
-```
-
-- **VS Code** — Open the repository, run `npm run build` and press F5. In the development window open a saved C++ file and choose **ForgeCP: Run C++ Samples**. The Output panel shows the verdicts.
-- **Terminal** — Run `node dist/cli.js main.cpp main.json`. Append `brute.cpp` to compute expected answers from a reference instead. In that mode the output field is optional.
-
-Whitespace between tokens is ignored. Every case gets a fresh process, two seconds and a 1 MiB output buffer per stream. Exit codes are 0 for success, 1 for a mismatch and 2 for an error.
-
-## Contributing
-
-Start with [the runner](src/core.ts) and [its integration tests](src/core.test.ts). Include a small reproducible case with changes to verdicts. Run `npm test` before opening a PR.
-
-Planned work includes Codeforces and Szkopuł imports, seeded test generation and shrinking failing inputs. This development build is available from source.
-
-[Celestial Core](https://github.com/Celestial-Core-Official) · Maintained by [@Dzolat](https://github.com/Dzolat) · [MIT](LICENSE)
+The original differential test harness remains available after building via `node dist/core/cli.js examples/bug.cpp examples/sum.json examples/sum.cpp`.

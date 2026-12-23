@@ -1,37 +1,21 @@
 {
-  "name": "forgecp",
-  "version": "0.1.0",
-  "publisher": "celestial-core",
-  "license": "MIT",
-  "engines": {
-    "vscode": "^1.95.0"
-  },
-  "main": "./dist/extension.js",
-  "bin": {
-    "forgecp": "dist/cli.js"
-  },
+  "name": "forgecp-workspace",
+  "private": true,
+  "workspaces": [
+    "core",
+    "apps/vscode"
+  ],
   "scripts": {
-    "build": "tsc",
-    "test": "npm run build && node --test dist/*.test.js",
-    "vscode:prepublish": "npm run build"
-  },
-  "capabilities": {
-    "untrustedWorkspaces": {
-      "supported": false
-    }
-  },
-  "contributes": {
-    "commands": [
-      {
-        "command": "forgecp.run",
-        "title": "ForgeCP: Run C++ Samples"
-      }
-    ]
+    "build": "tsc && npm run bundle -w forgecp",
+    "test": "npm run build && node --test dist/core/*.test.js",
+    "vsix": "npm run build && cd apps/vscode && vsce package --no-dependencies"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
     "@types/vscode": "^1.95.0",
     "prettier": "^3.10.3",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "esbuild": "^0.25.0",
+    "@vscode/vsce": "^3.6.0"
   }
 }

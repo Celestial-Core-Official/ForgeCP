@@ -1,0 +1,5 @@
+*.ts
+*.cjs
+/*.js
+/style.css
+node_modules/**

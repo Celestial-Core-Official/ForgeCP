@@ -1,0 +1,9 @@
+{
+  "name": "@forgecp/core",
+  "version": "0.1.0",
+  "private": true,
+  "main": "index.ts",
+  "dependencies": {
+    "node-html-parser": "^7.0.1"
+  }
+}

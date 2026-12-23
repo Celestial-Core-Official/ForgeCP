@@ -1,0 +1,51 @@
+{
+  "name": "forgecp",
+  "version": "0.1.0",
+  "publisher": "celestial-core",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "main": "./dist/extension.js",
+  "scripts": {
+    "bundle": "esbuild extension.ts --bundle --platform=node --external:vscode --outfile=dist/extension.js && node assets.cjs"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "forgecp.run",
+        "title": "ForgeCP: Run C++ Samples"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "forgecp",
+          "title": "ForgeCP",
+          "icon": "forge.svg"
+        }
+      ]
+    },
+    "views": {
+      "forgecp": [
+        {
+          "type": "webview",
+          "id": "forgecp.browser",
+          "name": "Problems"
+        }
+      ]
+    }
+  },
+  "displayName": "ForgeCP",
+  "description": "Browse competitive programming problems and judge C++23 samples.",
+  "repository": "https://github.com/Celestial-Core-Official/ForgeCP",
+  "dependencies": {
+    "@forgecp/core": "0.1.0",
+    "pdfjs-dist": "4.10.38"
+  }
+}
